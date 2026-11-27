@@ -11,9 +11,14 @@ public class CorsConfig {
     @Bean
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
-            public void addCorsRegistry(CorsRegistry registry) {
-                registry.addMapping("/**") // Apply to all /api/v1/... routes
-                        .allowedOrigins("http://127.0.0.1:5500", "http://localhost:5500") // Allow your Live Server
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+                registry.addMapping("/api/**")
+                        .allowedOrigins(
+                                "http://127.0.0.1:5500",
+                                "http://localhost:5500",
+                                "http://localhost:5173"
+                        )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*");
             }
