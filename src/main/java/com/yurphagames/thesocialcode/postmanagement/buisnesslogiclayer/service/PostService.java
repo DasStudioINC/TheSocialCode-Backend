@@ -40,8 +40,10 @@ import java.util.List;
 public class PostService implements PostServiceInterface{
     private final PostRepository postRepository;
     private final UserService userService;
+    private final PostSearchEngine postSearchEngine = new PostSearchEngine();
+
     private final String STORAGE_PATH = "uploads";
-    private int searchCountAmount = 4;
+    private int searchCountAmount = 5;
     public PostService(PostRepository postRepository, UserService userService){
         this.postRepository = postRepository;
         this.userService = userService;
@@ -185,76 +187,32 @@ public class PostService implements PostServiceInterface{
 
     @Override
     public List<Post> getPostByParams(String userhandle, String postname, int index) {
-        userhandle = userhandle.trim();
-        postname = postname.trim();
 
-        // first I use userhandle instead of username since
-        // userhandle is unique to a user and username
-        // is not because my system has a id, a userHandle, and
-        // a userName, a user has both id and userHandle as
-        // unique values no other user can have that
-        // but multiple users can have the same username
+        userhandle = userhandle == null ? "" : userhandle.trim();
+        postname = postname == null ? "" : postname.trim();
 
-
-        if(userhandle.isEmpty()){
-
-            // This is a check to see if both the userhandle & postname is empty
-            // so there is no indexable way to find any posts
-            // so we will just return the posts at that index
-
-            if(postname.isEmpty())
-                return convertPostsIntoSegments(getAll()).get(index);
-
-
-            // This is now returning all the posts that
-            // have the postname given in the parameters
-
-            String finalPostname = postname;
-            List<Post> list = getAll().stream().filter(post ->
-                    getFileName(post.getPostData().getPostName())
-                            .equals(finalPostname)).toList();
-            return convertPostsIntoSegments(list).get(index);
-
+        if (index < 1) {
+            return new ArrayList<>();
         }
 
-        // Now if we made it here that means that a userhandle
-        // has been given therefore we can use that as
-        // a search parameter
+        List<Post> posts = getAll();
 
-        List<Post> postsByuserhandle =
-                findByUserHandle(userhandle, index);
+        if (!userhandle.isEmpty()) {
+            String finalUserHandle = userhandle;
 
-        // I need to check also if the postname is
-        // empty also since my process can have
-        // userhandle = empty, postname = empty
-        // userhandle = not empty, postname = empty
-        // userhandle = empty, postname = not empty,
-        // userhandle = not empty, postname = not empty
+            posts = posts.stream()
+                    .filter(post ->
+                            post.getUserHandle().equals(finalUserHandle)
+                    )
+                    .toList();
+        }
 
-        // So with that said I need to return right away
-        // since there is no postname added in.
-        // The returned results will only be filtered by
-        // the userhandle
+        if (!postname.isEmpty()) {
+            posts = postSearchEngine.search(posts, postname);
+        }
 
-        if(postname.isEmpty())
-            return postsByuserhandle;
-
-
-        // Now if we made it here that means
-        // that both the userhandle and postname
-        // are not empty so what we got to do now
-        // is filter out the posts from the user with
-        // that userhandle which does not use that
-        // postname
-
-        System.out.println("\n\n\n\n\nMade it in to the last place\n\n\n\n\n\n" + postname +"\n" + postsByuserhandle.size() +"\n" + getFileName("uploads\\helldog\\post#1\\my_video_2.mp3\\my_video_2.mp3"));
-        String finalPostname1 = postname;
-        return postsByuserhandle.stream()
-                .filter(post ->
-                        getFileName(post.getPostData().getPostName())
-                                .equals(finalPostname1)
-                        ).toList();
-
+        return convertPostsIntoSegments(posts)
+                .getOrDefault(index, new ArrayList<>());
     }
 
 
