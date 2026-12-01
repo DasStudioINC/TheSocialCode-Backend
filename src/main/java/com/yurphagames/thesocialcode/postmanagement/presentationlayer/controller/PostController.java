@@ -54,6 +54,12 @@ public class PostController {
         return postService.getBysearchTitle(searchTitle);
     }
 
+
+    @GetMapping("/search/{searchTitle}")
+    public ResponseEntity<PostResponseModel> getPostDataBySearchTitle(@PathVariable String searchTitle){
+        return ResponseEntity.ok(postMapper.entityToResponseModel(postService.fingBySearchTitle(searchTitle)));
+    }
+
     // Can be used but theirs no reason too because
     // I expose searchTitle not id to anyone
 
