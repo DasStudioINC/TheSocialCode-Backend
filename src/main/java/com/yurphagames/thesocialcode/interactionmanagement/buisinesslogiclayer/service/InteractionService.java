@@ -85,6 +85,21 @@ public class InteractionService implements InteractionServiceInterface{
     }
 
     @Override
+    public boolean isFollowing(String Iuserhandle, String Puserhandle){
+        if(Iuserhandle == null || Iuserhandle.isEmpty() || Puserhandle == null || Puserhandle.isEmpty())
+            throw InvalidParamException.forParam("user handle interacted, poster user handle");
+
+        Iuserhandle = Iuserhandle.trim();
+        User Iuser = userService.getUserByUserHandle(Iuserhandle);
+
+        Puserhandle = Puserhandle.trim();
+        User Puser = userService.getUserByUserHandle(Puserhandle);
+        if(Iuserhandle.equals(Puserhandle))
+            throw InvalidParamException.forSelfInjection();
+        return  interactionRepository.findByUserHandleInteractedAndUserHandlePosterAndType(Iuserhandle, Puserhandle, InteractionType.FOLLOW) != null;
+    }
+
+    @Override
     public void Like(String Iuserhandle, String Puserhandle, String PsearchTitle){
         // Even though the method I will call
         // in post service returns a list of posts,

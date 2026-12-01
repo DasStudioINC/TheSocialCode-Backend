@@ -43,6 +43,11 @@ public class InteractionController {
         return ResponseEntity.ok("User follow task success");
     }
 
+    @GetMapping("/isFollowing")
+    public ResponseEntity<Boolean> isFollowing(@RequestParam String iuh, @RequestParam String puh){
+        return ResponseEntity.ok(interactionService.isFollowing(iuh, puh));
+    }
+
     @PostMapping("/like")
     public ResponseEntity<String> like(
             @RequestParam String iuh,

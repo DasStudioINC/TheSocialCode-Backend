@@ -11,6 +11,8 @@ public interface InteractionServiceInterface {
 
     void Follow(String Iuserhandle, String Puserhandle);
 
+    boolean isFollowing(String Iuserhandle, String Puserhandle);
+
     void Like(String Iuserhandle, String Puserhandle, String PsearchTitle);
 
     void Comment(String Iuserhandle, String Puserhandle, String Ppostname, String comment);
