@@ -142,6 +142,23 @@ public class InteractionService implements InteractionServiceInterface{
         throw new ResponseStatusException(HttpStatus.OK, "Success you disliked the post called (" + PsearchTitle + ") by poster (" + Puserhandle + ") and relation deleted!");
     }
 
+    public boolean isLike(String Iuserhandle, String Puserhandle, String PsearchTitle){
+        Iuserhandle = Iuserhandle.trim();
+        Puserhandle = Puserhandle.trim();
+        PsearchTitle = PsearchTitle.trim();
+
+        if(Iuserhandle.isEmpty())
+            throw InvalidParamException.forParam("interaction user handle");
+
+        if(Puserhandle.isEmpty())
+            throw InvalidParamException.forParam("poster user handle");
+
+        if(PsearchTitle.isEmpty())
+            throw InvalidParamException.forParam("searchTitle");
+
+        return interactionRepository.findByUserHandleInteractedAndUserHandlePosterAndType(Iuserhandle, Puserhandle, InteractionType.LIKE) != null;
+    }
+
     @Override
     public void Comment(String Iuserhandle, String Puserhandle, String PsearchTitle, String comment){
 

@@ -59,6 +59,11 @@ public class InteractionController {
         return ResponseEntity.ok("Post like task success");
     }
 
+    @GetMapping("/isLike")
+    public ResponseEntity<Boolean> isLike(@RequestParam String iuh, @RequestParam String puh, @RequestParam String searchTitle){
+        return ResponseEntity.ok(interactionService.isLike(iuh, puh, searchTitle));
+    }
+
     @PostMapping("/comment")
     public ResponseEntity<String> comment(
             @RequestParam String iuh,
