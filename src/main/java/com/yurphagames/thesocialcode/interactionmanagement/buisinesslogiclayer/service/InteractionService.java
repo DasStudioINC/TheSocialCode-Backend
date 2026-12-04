@@ -208,4 +208,14 @@ public class InteractionService implements InteractionServiceInterface{
 
         return interactions;
     }
+
+
+    public String view(String searchTitle){
+        if(searchTitle.isEmpty())
+            throw InvalidParamException.forParam("searchTitle");
+        Post post = postService.fingBySearchTitle(searchTitle);
+        post.getPostData().setViewCount(post.getPostData().getViewCount() + 1);
+        postService.save(post);
+        return "Post Updated";
+    }
 }

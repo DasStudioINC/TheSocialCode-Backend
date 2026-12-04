@@ -75,4 +75,9 @@ public class InteractionController {
         return ResponseEntity.ok("Comment task success");
     }
 
+
+    @PostMapping("/view")
+    public ResponseEntity<String> view(@RequestParam String searchTitle){
+        return ResponseEntity.ok(interactionService.view(searchTitle));
+    }
 }
