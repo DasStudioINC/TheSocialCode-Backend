@@ -7,6 +7,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.text.DateFormat;
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "interactions")
 @Getter
@@ -16,6 +19,7 @@ public class Interaction {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
 
     @Column(name = "userHandleInteracted", nullable = false, unique = false)
     private String userHandleInteracted;
@@ -27,8 +31,10 @@ public class Interaction {
     private String content;
 
 
+
     @Enumerated(EnumType.STRING)
     private InteractionType type;
+
 
 
 
@@ -37,6 +43,7 @@ public class Interaction {
         this.userHandlePoster = userHandlePoster;
         this.content = content;
         this.type = type;
+
     }
 
     public Interaction(String userHandleInteracted, String userHandlePoster, InteractionType type){
@@ -44,6 +51,7 @@ public class Interaction {
         this.userHandlePoster = userHandlePoster;
         this.type = type;
         this.content = "";
+
     }
 
 

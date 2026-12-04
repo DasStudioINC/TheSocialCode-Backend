@@ -10,8 +10,10 @@ import com.yurphagames.thesocialcode.usermanagement.domainlayer.User;
 import com.yurphagames.thesocialcode.usermanagement.businesslogiclayer.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -188,6 +190,25 @@ public class InteractionService implements InteractionServiceInterface{
 
         interactionRepository.save(interaction);
 
+    }
+
+    public boolean isComment(String Iuserhandle, String Puserhandle){
+        Iuserhandle = Iuserhandle.trim();
+        Puserhandle = Puserhandle.trim();
+
+        if(Iuserhandle.isEmpty())
+            throw InvalidParamException.forParam("interaction user handle");
+
+        if(Puserhandle.isEmpty())
+            throw InvalidParamException.forParam("poster user handle");
+
+        if(Iuserhandle.equals(Puserhandle)) return true;
+        else return false;
+    }
+
+    @Transactional
+    public void deleteComment(int cmid){
+        interactionRepository.deleteById(cmid);
     }
 
     @Override

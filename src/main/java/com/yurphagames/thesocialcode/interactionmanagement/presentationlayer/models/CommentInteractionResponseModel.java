@@ -14,4 +14,5 @@ public class CommentInteractionResponseModel {
     private String content;
     private String interactedUserhandle;
     private String posterUserhandle;
+    private int cmid;
 }

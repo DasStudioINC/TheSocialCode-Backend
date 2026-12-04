@@ -1,3 +1,4 @@
+
 package com.yurphagames.thesocialcode.interactionmanagement.presentationlayer.controller;
 
 import com.yurphagames.thesocialcode.interactionmanagement.datamappinglayer.InteractionMapper;
@@ -14,37 +15,42 @@ public class InteractionController {
 
     private final InteractionService interactionService;
     private final InteractionMapper mapper;
-    public InteractionController(InteractionService service, InteractionMapper mapper){
+
+    public InteractionController(InteractionService service, InteractionMapper mapper) {
         this.interactionService = service;
         this.mapper = mapper;
     }
 
     @GetMapping
-    public ResponseEntity<List<CommentInteractionResponseModel>> getAll(){
-      return ResponseEntity.ok(mapper.entityToResponseModelList(interactionService.getAll()));
+    public ResponseEntity<List<CommentInteractionResponseModel>> getAll() {
+        return ResponseEntity.ok(
+                mapper.entityToResponseModelList(interactionService.getAll())
+        );
     }
 
     @GetMapping("/filter/comments")
     public ResponseEntity<List<CommentInteractionResponseModel>> getAllBySearchTitle(
             @RequestParam String searchTitle
-    ){
-        return ResponseEntity.ok(mapper.entityToResponseModelList(interactionService.getAllBySearchTitle(searchTitle)));
+    ) {
+        return ResponseEntity.ok(
+                mapper.entityToResponseModelList(interactionService.getAllBySearchTitle(searchTitle))
+        );
     }
-
 
     @PostMapping("/follow")
     public ResponseEntity<String> follow(
             @RequestParam String iuh,
             @RequestParam String puh
-    ){
-
+    ) {
         interactionService.Follow(iuh, puh);
-
         return ResponseEntity.ok("User follow task success");
     }
 
     @GetMapping("/isFollowing")
-    public ResponseEntity<Boolean> isFollowing(@RequestParam String iuh, @RequestParam String puh){
+    public ResponseEntity<Boolean> isFollowing(
+            @RequestParam String iuh,
+            @RequestParam String puh
+    ) {
         return ResponseEntity.ok(interactionService.isFollowing(iuh, puh));
     }
 
@@ -53,14 +59,17 @@ public class InteractionController {
             @RequestParam String iuh,
             @RequestParam String puh,
             @RequestParam String searchTitle
-    ){
+    ) {
         interactionService.Like(iuh, puh, searchTitle);
-
         return ResponseEntity.ok("Post like task success");
     }
 
     @GetMapping("/isLike")
-    public ResponseEntity<Boolean> isLike(@RequestParam String iuh, @RequestParam String puh, @RequestParam String searchTitle){
+    public ResponseEntity<Boolean> isLike(
+            @RequestParam String iuh,
+            @RequestParam String puh,
+            @RequestParam String searchTitle
+    ) {
         return ResponseEntity.ok(interactionService.isLike(iuh, puh, searchTitle));
     }
 
@@ -70,14 +79,32 @@ public class InteractionController {
             @RequestParam String puh,
             @RequestParam String searchTitle,
             @RequestParam String comment
-    ){
+    ) {
         interactionService.Comment(iuh, puh, searchTitle, comment);
         return ResponseEntity.ok("Comment task success");
     }
 
+    @GetMapping("/isComment")
+    public ResponseEntity<Boolean> isComment(
+            @RequestParam String iuh,
+            @RequestParam String puh
+    ) {
+        return ResponseEntity.ok(interactionService.isComment(iuh, puh));
+    }
+
+    @DeleteMapping("/comment/del")
+    public ResponseEntity<String> delComment(@RequestParam Integer cmid) {
+        System.out.println("DELETE REQUEST RECEIVED - cmid: " + cmid);
+
+        interactionService.deleteComment(cmid);
+
+        System.out.println("DELETE COMPLETED - cmid: " + cmid);
+
+        return ResponseEntity.ok("Deleted comment with ID: " + cmid);
+    }
 
     @PostMapping("/view")
-    public ResponseEntity<String> view(@RequestParam String searchTitle){
+    public ResponseEntity<String> view(@RequestParam String searchTitle) {
         return ResponseEntity.ok(interactionService.view(searchTitle));
     }
 }

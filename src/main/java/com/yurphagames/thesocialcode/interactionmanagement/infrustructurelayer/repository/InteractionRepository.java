@@ -4,6 +4,7 @@ import com.yurphagames.thesocialcode.interactionmanagement.domainlayer.Interacti
 import com.yurphagames.thesocialcode.interactionmanagement.domainlayer.InteractionType;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 public interface InteractionRepository extends JpaRepository<Interaction, Integer> {
@@ -11,4 +12,7 @@ public interface InteractionRepository extends JpaRepository<Interaction, Intege
     Interaction findByUserHandleInteractedAndUserHandlePosterAndType(String userHandleInteracted, String userHandlePoster, InteractionType type);
 
     boolean getAllById(Integer id);
+
+
+
 }
